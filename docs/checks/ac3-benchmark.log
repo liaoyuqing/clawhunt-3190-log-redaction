@@ -1,0 +1,19 @@
+$ python -m benchmarks.bench_redaction && python -m pytest -v -s -p no:cacheprovider -W ignore tests/test_benchmark.py
+python=3.11.9
+record_fields=19
+BENCHMARK field=single_record_redaction batch_size=200 batches=100 samples=20000 mean_ms=0.123137 p95_ms=0.210951 p99_ms=0.286891 max_ms=0.316930 cpu_mean_ms=0.092188 threshold_ms=0.200 result=PASS
+
+============================= test session starts =============================
+Using --randomly-seed=4140543594
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, randomly-3.16.0, rerunfailures-16.7, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 2 items
+
+tests/test_benchmark.py::test_end_to_end_log_emit_budget BENCHMARK field=end_to_end_emit batch_size=200 batches=100 samples=2000 mean_ms=0.382360 p95_ms=0.578734 p99_ms=0.641516 max_ms=0.703652 cpu_mean_ms=0.343750 threshold_ms=1.000 result=PASS
+PASSED
+tests/test_benchmark.py::test_single_record_redaction_below_budget BENCHMARK field=single_record_redaction batch_size=200 batches=100 samples=20000 mean_ms=0.079330 p95_ms=0.111404 p99_ms=0.113591 max_ms=0.127281 cpu_mean_ms=0.071875 threshold_ms=0.200 result=PASS
+PASSED
+
+============================== 2 passed in 3.09s ==============================
+EXIT=0

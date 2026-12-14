@@ -1,0 +1,4 @@
+$ python -m pytest -q -p no:cacheprovider -W ignore
+.............................................                            [100%]
+45 passed in 8.73s
+EXIT=0

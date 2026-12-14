@@ -1,0 +1,36 @@
+$ python -m pytest -v -p no:cacheprovider -W ignore tests/test_redaction_values.py
+============================= test session starts =============================
+Using --randomly-seed=1780607197
+configfile: pytest.ini
+plugins: hypothesis-6.170.27, asyncio-1.5.0, cov-6.0.0, html-4.2.0, metadata-3.1.1, playwright-0.10.0, randomly-3.16.0, rerunfailures-16.7, timeout-2.3.1, xdist-3.6.1, schemathesis-4.35.0, Faker-40.69.0, anyio-4.15.1, hydra-core-1.3.2, typeguard-4.5.2
+asyncio: mode=Mode.STRICT, debug=False, asyncio_default_fixture_loop_scope=None, asyncio_default_test_loop_scope=function
+collecting ... collected 25 items
+
+tests/test_redaction_values.py::test_id_card_keeps_only_first_and_last_character PASSED [  4%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[client_secret] PASSED [  8%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[totp] PASSED [ 12%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[id_card] PASSED [ 16%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[bank_card] PASSED [ 20%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[access_token] PASSED [ 24%]
+tests/test_redaction_values.py::test_jwt_replaced_as_a_whole PASSED      [ 28%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[password_hash] PASSED [ 32%]
+tests/test_redaction_values.py::test_key_value_pairs_inside_free_text_are_redacted PASSED [ 36%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[user_password] PASSED [ 40%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[authorization] PASSED [ 44%]
+tests/test_redaction_values.py::test_log_message_with_jwt_is_masked PASSED [ 48%]
+tests/test_redaction_values.py::test_emitted_log_line_contains_no_plaintext PASSED [ 52%]
+tests/test_redaction_values.py::test_bank_card_keeps_last_four_with_luhn_check PASSED [ 56%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[refresh_token] PASSED [ 60%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[passwd] PASSED [ 64%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[token] PASSED [ 68%]
+tests/test_redaction_values.py::test_ordinary_numbers_and_dates_are_untouched PASSED [ 72%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[cookie] PASSED [ 76%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[secret] PASSED [ 80%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[otp_code] PASSED [ 84%]
+tests/test_redaction_values.py::test_phone_keeps_first_three_and_last_four PASSED [ 88%]
+tests/test_redaction_values.py::test_email_keeps_first_character_and_domain PASSED [ 92%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[password] PASSED [ 96%]
+tests/test_redaction_values.py::test_sensitive_key_names_are_matched[Id-Card] PASSED [100%]
+
+============================= 25 passed in 0.91s ==============================
+EXIT=0

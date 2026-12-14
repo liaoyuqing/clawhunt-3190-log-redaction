@@ -1,0 +1,21 @@
+$ python -m scripts.uvicorn_probe
+[AC4] uvicorn 默认访问日志检查
+command: python -m uvicorn app.main:app --log-config config/uvicorn-log-config.json
+bind: 由探测器分配空闲端口；输出中的监听地址统一显示为 <addr>
+requests: 200, 200
+stdout_lines: 6
+non_json_lines: 0
+uvicorn_default_access_lines: 0
+json_access_lines: 2
+x_request_id_echo: req-check-0001
+plaintext_in_log: none
+sample（地址已脱敏）:
+  {"ts":"2026-12-14T02:09:03.690Z","level":"INFO","logger":"app.access","msg":"http.request","request_id":"req-check-0001","org_id":null,"site_id":null,"user_id":null,"route":"/health","status":200,"duration_ms":18.026,"env":"check","method":"GET"}
+  {"ts":"2026-12-14T02:09:03.715Z","level":"INFO","logger":"app.access","msg":"http.request","request_id":"4e8ac829c18e4f8ab73dad19dcec5ce8","org_id":null,"site_id":null,"user_id":null,"route":"/api/v1/members/lookup","status":200,"duration_ms":2.56,"env":"check","method":"POST"}
+uvicorn 自身日志样例（地址已脱敏）:
+  {"ts":"2026-12-14T02:09:03.613Z","level":"INFO","logger":"uvicorn.error","msg":"Started server process [32856]","request_id":null,"org_id":null,"site_id":null,"user_id":null,"route":null,"status":null,"duration_ms":null,"env":"check"}
+  {"ts":"2026-12-14T02:09:03.614Z","level":"INFO","logger":"uvicorn.error","msg":"Waiting for application startup.","request_id":null,"org_id":null,"site_id":null,"user_id":null,"route":null,"status":null,"duration_ms":null,"env":"check"}
+  {"ts":"2026-12-14T02:09:03.618Z","level":"INFO","logger":"uvicorn.error","msg":"Application startup complete.","request_id":null,"org_id":null,"site_id":null,"user_id":null,"route":null,"status":null,"duration_ms":null,"env":"check"}
+  {"ts":"2026-12-14T02:09:03.618Z","level":"INFO","logger":"uvicorn.error","msg":"Uvicorn running on http://<addr> (Press CTRL+C to quit)","request_id":null,"org_id":null,"site_id":null,"user_id":null,"route":null,"status":null,"duration_ms":null,"env":"check"}
+result: PASS
+EXIT=0
